@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "PDF Dark (B/N) Viewer",
+  "version": "1.0.0",
+  "description": "Abre PDFs en un visor propio con blanco/negro puro (sin descargar).",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "file:///*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": "icon.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "viewer.html",
+        "viewer.js",
+        "viewer.css",
+        "lib/pdf.min.js",
+        "lib/pdf.worker.min.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
